@@ -31,7 +31,7 @@ Best pair on train data: **20/100**
 | Test   | 1.58      | 1.40       |
 
 ## Limitations
-
+- The test period contains only a few trades, so the result could easily be luck.
 - The strategy lost to buy and hold on train data and won on test data, so its edge is not proven.
 - Only a few parameter pairs and a single train/test split were tried.
 - Slippage, taxes and futures contract rolls are not modeled.
@@ -47,7 +47,7 @@ python backtest.py
 The script expects `xauusd.csv` (saved with `yfinance`) in the same folder:
 
 ```
-python -c "import yfinance as yf; yf.download('GC=F', period='5y').to_csv('xauusd.csv')"
+python -c "import yfinance as yf; yf.download('GC=F', start='2020-01-01').to_csv('xauusd.csv')"
 ```
 
 The download period here may differ from my snapshot, so your numbers may differ.
